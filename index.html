@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Taar — the telegram, rewired</title>
+<meta name="description" content="India's telegram went silent in 2013. Taar brings the wire back: telegraphese compression, per-word cost meter, and a real Morse transmission.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="lamp" aria-hidden="true"></div>
+<header>
+  <h1>TAAR</h1>
+  <p class="tagline">the telegram, rewired — silenced july 2013, resurrected here</p>
+</header>
+<main>
+  <section class="desk">
+    <div class="form-row">
+      <label>From <input id="from" autocomplete="off" placeholder="sender"></label>
+      <label>To <input id="to" autocomplete="off" placeholder="recipient"></label>
+    </div>
+    <textarea id="message" rows="6" placeholder="Write what you'd only dare to wire..."></textarea>
+    <div class="controls">
+      <button id="compress">Compress to telegraphese</button>
+      <button id="send" disabled>Send the wire</button>
+    </div>
+    <div class="meter">
+      <div><span class="meter-label">plain words</span><span id="before">—</span></div>
+      <div><span class="meter-label">wired words</span><span id="after">—</span></div>
+      <div><span class="meter-label">saved at the counter</span><span id="saved">—</span></div>
+    </div>
+  </section>
+
+  <section id="card" class="card hidden">
+    <div class="card-head">
+      <span class="card-brand">TELEGRAM</span>
+      <span class="card-no" id="cardNo">No. —</span>
+    </div>
+    <div class="card-meta">
+      <span id="cardDate"></span><span id="cardTime"></span><span class="paid">PAID</span>
+    </div>
+    <div class="card-route"><span id="cardFrom"></span> &nbsp;→&nbsp; <span id="cardTo"></span></div>
+    <p class="card-body" id="cardBody"></p>
+    <div class="card-actions">
+      <button id="play">Play the wire</button>
+      <button id="copy">Copy as text</button>
+    </div>
+  </section>
+
+  <section class="log">
+    <h2>Wire log</h2>
+    <ul id="log"></ul>
+    <p class="empty" id="logEmpty">nothing on the line yet.</p>
+  </section>
+</main>
+<footer>taar · a resurrection of the telegram · built for Kiroween 2026</footer>
+<script src="app.js"></script>
+</body>
+</html>

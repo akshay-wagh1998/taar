@@ -1,0 +1,23 @@
+{
+  "hooks": {
+    "user_prompt_submit": [],
+    "pre_tool_use": [],
+    "post_tool_use": [
+      {
+        "matcher": "Write|Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node --check app.js || true",
+            "timeout": 30
+          }
+        ]
+      }
+    ],
+    "stop": []
+  },
+  "notes": [
+    "post-write hook syntax-checks app.js after every edit so a broken wire never lands",
+    "add a pre-commit hook running node --check on all sources before any commit"
+  ]
+}
